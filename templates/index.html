@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Control de tareas académicas</h1>
+    <p>Registra, organiza y da seguimiento a tus entregas por materia, prioridad y estado.</p>
+  </div>
+  <a class="button primary" href="{{ url_for('create_task') }}">Registrar tarea</a>
+</section>
+
+<section class="stats">
+  <article><span>Total</span><strong>{{ stats["Total"] }}</strong></article>
+  <article><span>Pendientes</span><strong>{{ stats["Pendiente"] }}</strong></article>
+  <article><span>En progreso</span><strong>{{ stats["En progreso"] }}</strong></article>
+  <article><span>Completadas</span><strong>{{ stats["Completada"] }}</strong></article>
+</section>
+
+<section>
+  <h2>Próximas entregas</h2>
+  {% if upcoming %}
+    <div class="list">
+      {% for task in upcoming %}
+        <article class="task-row">
+          <div>
+            <h3>{{ task["title"] }}</h3>
+            <p>{{ task["subject"] }} | {{ task["priority"] }} | {{ task["status"] }}</p>
+          </div>
+          <time>{{ task["due_date"] }}</time>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No hay tareas pendientes registradas.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section-heading">
+  <div>
+    <h1>Tareas</h1>
+    <p>Administra las actividades del semestre.</p>
+  </div>
+  <form method="get" class="filter">
+    <label for="status">Estado</label>
+    <select id="status" name="status" onchange="this.form.submit()">
+      {% for status in ["Todas", "Pendiente", "En progreso", "Completada"] %}
+        <option value="{{ status }}" {% if selected_status == status %}selected{% endif %}>{{ status }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</section>
+
+{% if tasks %}
+  <div class="list">
+    {% for task in tasks %}
+      <article class="task-row">
+        <div>
+          <h2>{{ task["title"] }}</h2>
+          <p>{{ task["subject"] }} | vence {{ task["due_date"] }} | prioridad {{ task["priority"] }}</p>
+          {% if task["notes"] %}<p>{{ task["notes"] }}</p>{% endif %}
+        </div>
+        <div class="actions">
+          <span class="badge">{{ task["status"] }}</span>
+          <a href="{{ url_for('edit_task', task_id=task['id']) }}">Editar</a>
+          {% if task["status"] != "Completada" %}
+            <form method="post" action="{{ url_for('complete_task', task_id=task['id']) }}">
+              <button type="submit">Completar</button>
+            </form>
+          {% endif %}
+          <form method="post" action="{{ url_for('delete_task', task_id=task['id']) }}">
+            <button class="danger" type="submit">Eliminar</button>
+          </form>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty">No hay tareas para mostrar.</p>
+{% endif %}
+{% endblock %}

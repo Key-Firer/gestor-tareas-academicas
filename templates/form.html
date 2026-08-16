@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-card">
+  <h1>{{ action }} tarea</h1>
+  <form method="post">
+    <label>Título
+      <input name="title" value="{{ task['title'] or '' }}" required>
+    </label>
+    <label>Materia
+      <input name="subject" value="{{ task['subject'] or '' }}" required>
+    </label>
+    <label>Fecha límite
+      <input type="date" name="due_date" value="{{ task['due_date'] or '' }}" required>
+    </label>
+    <label>Prioridad
+      <select name="priority">
+        {% for value in ["Baja", "Media", "Alta"] %}
+          <option value="{{ value }}" {% if task['priority'] == value %}selected{% endif %}>{{ value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Estado
+      <select name="status">
+        {% for value in ["Pendiente", "En progreso", "Completada"] %}
+          <option value="{{ value }}" {% if task['status'] == value %}selected{% endif %}>{{ value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Notas
+      <textarea name="notes" rows="4">{{ task['notes'] or '' }}</textarea>
+    </label>
+    <div class="form-actions">
+      <button class="button primary" type="submit">{{ action }}</button>
+      <a href="{{ url_for('tasks') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
